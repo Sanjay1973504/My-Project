@@ -1,0 +1,105 @@
+:root{
+  --bg: #0f1724;
+  --panel: #111827;
+  --accent: #06b6d4;
+  --btn: #1f2937;
+  --btn-hover: #374151;
+  --text: #e6eef6;
+  --muted: #93a3b5;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,#071029 0%, #041224 100%);
+  font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  padding:1rem;
+}
+
+/* Calculator container */
+.calculator{
+  width:340px;
+  max-width:95vw;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:16px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Display */
+.display{
+  background:var(--panel);
+  border-radius:8px;
+  padding:12px 14px;
+  margin-bottom:12px;
+  min-height:72px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  word-wrap:break-word;
+}
+
+.previous-operand{
+  font-size:0.9rem;
+  color:var(--muted);
+  min-height:18px;
+  text-align:right;
+}
+
+.current-operand{
+  font-size:1.8rem;
+  font-weight:600;
+  text-align:right;
+}
+
+/* Buttons grid */
+.buttons-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.btn{
+  background:var(--btn);
+  color:var(--text);
+  border:0;
+  padding:14px;
+  border-radius:8px;
+  font-size:1.05rem;
+  cursor:pointer;
+  transition:transform .06s ease, background .08s ease;
+  box-shadow: 0 3px 0 rgba(2,6,23,0.6);
+}
+
+.btn:active{ transform:translateY(1px) }
+.btn:hover{ background:var(--btn-hover) }
+
+.operator{
+  background:linear-gradient(180deg,#0ea5a3,#0799a0);
+  color:#031017;
+  font-weight:600;
+}
+
+.equals{
+  background:linear-gradient(180deg,var(--accent), #028499);
+  color:#052022;
+  font-weight:700;
+}
+
+.function{
+  background:linear-gradient(180deg,#374151,#2b3440);
+}
+
+.span-2{ grid-column: span 2; }
+
+/* Responsive */
+@media (max-width:380px){
+  .calculator{ width:300px }
+  .current-operand{ font-size:1.4rem }
+  .btn{ padding:12px; font-size:0.95rem }
+}
